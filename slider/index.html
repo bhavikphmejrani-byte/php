@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>slider</title>
+</head>
+<body>
+    <div class="container">
+
+        <div class="slide-container active">
+            <div class="slide">
+                <div class="content">
+                    <h3>video slider 01</h3>
+                    <p>No1</p>
+                    <a href="#" class="btn">learn more</a>
+                </div>
+                <video src="https://gtlog.in/wp-content/uploads/2022/11/gtlog.mp4" muted autoplay loop></video>
+            </div>
+        </div>
+
+        <div class="slide-container">
+            <div class="slide">
+                <div class="content">
+                    <h3>video slider 01</h3>
+                    <p>No1</p>
+                    <a href="#" class="btn">learn more</a>
+                </div>
+                <img src="https://gtlog.in/wp-content/uploads/2022/10/ship3.jpg" alt="">
+            </div>
+        </div>
+
+        <div class="slide-container">
+            <div class="slide">
+                <div class="content">
+                    <h3>video slider 01</h3>
+                    <p>No1</p>
+                    <a href="#" class="btn">learn more</a>
+                </div>
+                <img src="https://gtlog.in/wp-content/uploads/2022/10/ship2.jpg" alt="">
+            </div>
+        </div>
+
+        <div id="next" onclick="next()"> > </div>
+        <div id="prev" onclick="prev()"> < </div>
+
+    </div>
+
+    <script>
+
+    let slides = document.querySelectorAll('.slide-container')
+    let index = 0;
+
+    function next(){
+        slides[index].classList.remove('active');
+        index = (index + 1) % slides.length;
+        slides[index].classList.add('active');
+    }
+
+    function prev(){
+        slides[index].classList.remove('active');
+        index = (index - 1 + slides.length) % slides.length;
+        slides[index].classList.add('active');
+    }
+
+    </script>
+    
+</body>
+</html>
